@@ -14,8 +14,4 @@ A single page, plain HTML and CSS. There is nothing to install or build.
 
 Keep file paths relative (`images/vault.jpg`, not `/images/vault.jpg`), because the site sits under `/decks-and-robbers/`.
 
-## Still to fill in
-
-Search `index.html` for `TODO`: the YouTube trailer. Its music credit in the footer comes back with it.
-
 Everything here is public once pushed.
