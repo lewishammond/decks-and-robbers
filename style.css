@@ -1,0 +1,83 @@
+@font-face {
+  font-family: "Press Start";
+  src: url("fonts/PressStart2P-Regular.ttf");
+  font-display: swap;
+}
+
+/* The page's colours */
+:root {
+  --background: #07070d;
+  --text: #f1ede4;
+  --accent: #ff4a4a;
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+body {
+  background: var(--background);
+  color: var(--text);
+  font: 1.15rem/1.6 "Segoe UI", system-ui, sans-serif;
+}
+
+h1, h2 {
+  font-family: "Press Start", monospace;
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+/* Top: the vault picture, darkened on the left so the words can be read */
+.hero {
+  display: flex;
+  align-items: center;
+  min-height: 620px;
+  padding: 60px max(24px, 50vw - 700px);
+  background:
+    linear-gradient(90deg, #07070df2 0, #07070dc0 34%, #07070d00 64%),
+    url("images/vault.jpg") 62% center / cover;
+}
+
+.intro { max-width: 430px; }
+.intro p { margin: 26px 0 32px; }
+
+h1 { font-size: 3.3rem; line-height: 1.35; }
+h1 span { display: block; color: var(--accent); }
+
+.button {
+  display: inline-block;
+  padding: 10px 24px;
+  background: var(--text);
+  color: var(--background);
+  border: 2px solid var(--text);
+  text-decoration: none;
+}
+.button:hover { background: var(--accent); border-color: var(--accent); }
+
+a { color: inherit; }
+a:focus-visible, iframe:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+main, footer { max-width: 1008px; margin: 0 auto; padding: 0 24px; }
+main { margin-top: 50px; }
+h2 { font-size: 1.4rem; margin-bottom: 22px; }
+
+.video { width: 100%; aspect-ratio: 16 / 9; border: 0; background: #000; }
+
+footer { padding-top: 40px; padding-bottom: 30px; font-size: 0.85rem; opacity: 0.7; }
+
+/* Marks something still to be filled in. Delete once nothing uses it. */
+.gap { display: inline-block; padding: 10px 24px; border: 2px dashed var(--accent); }
+div.gap { display: grid; place-items: center; }
+
+/* Phones and narrow windows: picture on top, words underneath */
+@media (max-width: 760px) {
+  .hero {
+    display: block;
+    min-height: 0;
+    padding: 62vw 24px 0;
+    background:
+      linear-gradient(#07070d00 36vw, var(--background) 62vw),
+      url("images/vault.jpg") 62% top / auto 62vw no-repeat;
+  }
+  .intro { max-width: none; }
+  h1 { font-size: clamp(2rem, 11vw, 3.3rem); }
+  h1 { position: relative; }
+}
